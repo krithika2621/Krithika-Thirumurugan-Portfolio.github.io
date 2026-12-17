@@ -1,0 +1,510 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Krithika Thirumurugan</title>
+<meta name="claude:search" content="Personal portfolio page for a data science and machine learning student, laid out like a GitHub profile with a sidebar, README, project cards, education, experience, publications and skills. Also known as a developer portfolio or résumé site.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+/* Layout: GitHub-style profile. Left sidebar with identity, right column of README-like boxes. */
+:root {
+  --bg: #ffffff;
+  --bg-sub: #f6f8fa;
+  --fg: #1f2328;
+  --fg-muted: #59636e;
+  --border: #d1d9e0;
+  --accent: #0969da;
+  --success: #1a7f37;
+  --pill-bg: #ddf4ff;
+  --pill-fg: #0969da;
+  --header-bg: #f6f8fa;
+  --btn-bg: #f6f8fa;
+  --btn-hover: #eff2f5;
+  --font-ui: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0d1117;
+    --bg-sub: #151b23;
+    --fg: #f0f6fc;
+    --fg-muted: #9198a1;
+    --border: #3d444d;
+    --accent: #4493f8;
+    --success: #3fb950;
+    --pill-bg: #1c2d41;
+    --pill-fg: #4493f8;
+    --header-bg: #010409;
+    --btn-bg: #212830;
+    --btn-hover: #262c36;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0d1117;
+  --bg-sub: #151b23;
+  --fg: #f0f6fc;
+  --fg-muted: #9198a1;
+  --border: #3d444d;
+  --accent: #4493f8;
+  --success: #3fb950;
+  --pill-bg: #1c2d41;
+  --pill-fg: #4493f8;
+  --header-bg: #010409;
+  --btn-bg: #212830;
+  --btn-hover: #262c36;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-size: 16px;
+  line-height: 1.5;
+}
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+svg { fill: currentColor; flex: none; }
+
+.wrap {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* top bar */
+.topbar { background: var(--header-bg); border-bottom: 1px solid var(--border); }
+.topbar-in { display: flex; align-items: center; gap: 12px; padding-block: 14px 12px; }
+.crumb { display: flex; align-items: center; gap: 8px; font-size: 16px; min-width: 0; }
+.crumb strong { font-weight: 600; }
+.crumb span.sep { color: var(--fg-muted); }
+.crumb .name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.spacer { flex: 1; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font: inherit; font-size: 14px; font-weight: 500; line-height: 20px;
+  padding: 5px 16px; border: 1px solid var(--border); border-radius: 6px;
+  background: var(--btn-bg); color: var(--fg); cursor: pointer;
+}
+.btn:hover { background: var(--btn-hover); text-decoration: none; }
+.btn.small { padding: 3px 12px; font-size: 12px; }
+.btn.block { width: 100%; }
+
+/* tabs */
+.tabs { background: var(--header-bg); border-bottom: 1px solid var(--border); }
+.tabs-scroll { display: flex; gap: 8px; overflow-x: auto; padding-block: 0; }
+.tabs a {
+  color: var(--fg); font-size: 14px; padding: 12px 10px 11px; white-space: nowrap;
+  border-bottom: 2px solid transparent;
+}
+.tabs a:hover { text-decoration: none; border-bottom-color: var(--border); }
+.tabs a[aria-current="page"] { font-weight: 600; border-bottom-color: #fd8c73; }
+
+/* page layout */
+.layout { display: grid; grid-template-columns: 296px minmax(0, 1fr); gap: 32px; padding-block: 32px 48px; }
+.side { min-width: 0; }
+.main { min-width: 0; display: flex; flex-direction: column; gap: 24px; }
+
+.avatar {
+  width: min(100%, 260px); aspect-ratio: 1; border-radius: 50%;
+  border: 1px solid var(--border); background: var(--bg-sub);
+  display: grid; place-items: center;
+  font-size: 72px; font-weight: 300; color: var(--fg-muted); letter-spacing: 2px;
+}
+.side h1 { margin: 16px 0 0; font-size: 24px; line-height: 1.25; font-weight: 600; }
+.handle { font-size: 20px; font-weight: 300; color: var(--fg-muted); line-height: 24px; }
+.bio { margin: 16px 0; }
+.side .actions { display: flex; flex-direction: column; gap: 8px; }
+.meta { list-style: none; margin: 16px 0 0; padding: 0; display: flex; flex-direction: column; gap: 6px; font-size: 14px; }
+.meta li { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.meta svg { margin-top: 3px; color: var(--fg-muted); }
+.meta span { min-width: 0; overflow-wrap: anywhere; }
+.side h2 { font-size: 16px; font-weight: 600; margin: 24px 0 8px; }
+.side .rule { border: 0; border-top: 1px solid var(--border); margin: 24px 0 0; }
+.langs { list-style: none; margin: 0; padding: 0; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.langs li { display: flex; justify-content: space-between; gap: 12px; }
+.langs .lvl { color: var(--fg-muted); }
+
+.pills { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.pill {
+  font-size: 12px; font-weight: 500; line-height: 18px; padding: 0 10px;
+  border-radius: 2em; background: var(--pill-bg); color: var(--pill-fg);
+  white-space: nowrap;
+}
+.pill.green { background: transparent; color: var(--success); border: 1px solid var(--success); }
+
+/* boxes */
+.box { border: 1px solid var(--border); border-radius: 6px; background: var(--bg); min-width: 0; }
+.box-head {
+  display: flex; align-items: center; gap: 8px; padding: 10px 16px;
+  background: var(--bg-sub); border-bottom: 1px solid var(--border);
+  border-radius: 6px 6px 0 0; font-size: 14px; font-weight: 600; color: var(--fg);
+}
+.box-head .muted { color: var(--fg-muted); font-weight: 400; }
+.box-body { padding: 16px; }
+.box-body > :first-child { margin-top: 0; }
+.box-body > :last-child { margin-bottom: 0; }
+.readme { padding: 24px 32px 32px; }
+.readme h2 { margin: 0 0 16px; font-size: 24px; font-weight: 600; padding-bottom: 8px; border-bottom: 1px solid var(--border); line-height: 1.25; }
+.readme p { margin: 0 0 16px; max-width: 70ch; }
+.readme p:last-child { margin-bottom: 0; }
+
+.section-title {
+  margin: 0; font-size: 20px; font-weight: 600; line-height: 1.25;
+  padding-bottom: 8px; border-bottom: 1px solid var(--border);
+}
+.section { display: flex; flex-direction: column; gap: 16px; scroll-margin-top: 16px; }
+
+/* entries */
+.entry { display: flex; flex-direction: column; gap: 6px; padding: 16px; }
+.entry + .entry { border-top: 1px solid var(--border); }
+.entry-top { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 16px; }
+.entry h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.entry .when { font-size: 12px; color: var(--fg-muted); font-family: var(--font-mono); white-space: nowrap; }
+.entry .where { margin: 0; font-size: 14px; color: var(--fg-muted); }
+.entry ul { margin: 6px 0 0; padding-left: 20px; font-size: 14px; display: flex; flex-direction: column; gap: 4px; }
+.entry .tags { margin-top: 8px; }
+
+/* repo cards */
+.repos { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 16px; }
+.repo { border: 1px solid var(--border); border-radius: 6px; padding: 16px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.repo-top { display: flex; align-items: flex-start; gap: 8px; }
+.repo-top svg { margin-top: 4px; color: var(--fg-muted); }
+.repo h3 { margin: 0; font-size: 14px; font-weight: 600; color: var(--accent); overflow-wrap: anywhere; flex: 1; min-width: 0; }
+.badge { font-size: 12px; font-weight: 500; line-height: 18px; padding: 0 7px; border: 1px solid var(--border); border-radius: 2em; color: var(--fg-muted); white-space: nowrap; }
+.repo p { margin: 0; font-size: 12px; color: var(--fg-muted); }
+.repo .stats { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: 12px; color: var(--fg-muted); margin-top: auto; padding-top: 4px; }
+.repo .stats span { display: inline-flex; align-items: center; gap: 4px; }
+.dot { width: 12px; height: 12px; border-radius: 50%; display: inline-block; }
+.metric { font-family: var(--font-mono); color: var(--fg); font-weight: 600; }
+
+/* publications */
+.pub { padding: 16px; display: flex; flex-direction: column; gap: 4px; }
+.pub + .pub { border-top: 1px solid var(--border); }
+.pub h3 { margin: 0; font-size: 16px; font-weight: 600; }
+.pub p { margin: 0; font-size: 14px; color: var(--fg-muted); }
+
+/* skills */
+.skill-row { display: grid; grid-template-columns: 180px minmax(0, 1fr); gap: 8px 16px; padding: 12px 16px; align-items: start; }
+.skill-row + .skill-row { border-top: 1px solid var(--border); }
+.skill-row h3 { margin: 0; font-size: 14px; font-weight: 600; padding-top: 1px; }
+
+.plain-list { list-style: none; margin: 0; padding: 0; }
+.plain-list li { padding: 10px 16px; font-size: 14px; display: flex; justify-content: space-between; gap: 4px 16px; flex-wrap: wrap; }
+.plain-list li + li { border-top: 1px solid var(--border); }
+.plain-list .muted { color: var(--fg-muted); }
+
+footer { border-top: 1px solid var(--border); padding-block: 24px; font-size: 12px; color: var(--fg-muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; }
+
+@media (max-width: 767px) {
+  .layout { grid-template-columns: minmax(0, 1fr); gap: 24px; padding-block: 24px 40px; }
+  .side-id { display: flex; align-items: center; gap: 16px; }
+  .avatar { width: 88px; font-size: 30px; flex: none; }
+  .side h1 { margin-top: 0; }
+  .readme { padding: 16px; }
+  .skill-row { grid-template-columns: minmax(0, 1fr); }
+}
+</style>
+
+<header class="topbar">
+  <div class="wrap topbar-in">
+    <svg width="28" height="28" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+    <div class="crumb"><span class="name">Krithika Thirumurugan</span><span class="sep">/</span><strong>portfolio</strong></div>
+    <div class="spacer"></div>
+    <button class="btn small" id="theme-btn" type="button">Switch theme</button>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Sections">
+  <div class="wrap">
+    <div class="tabs-scroll">
+      <a href="#top" aria-current="page">Overview</a>
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#publications">Publications</a>
+      <a href="#skills">Skills</a>
+      <a href="#more">More</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap layout" id="top">
+  <aside class="side">
+    <div class="side-id">
+      <div class="avatar" aria-hidden="true">KT</div>
+      <div>
+        <h1>Krithika Thirumurugan</h1>
+      </div>
+    </div>
+    <p class="bio">M.Sc. Data and Society student at the Technical University of Munich with a background in Computer Science and experience in Python, machine learning, deep learning, and multimodal AI.</p>
+    <div class="actions">
+      <a class="btn block" href="https://github.com/krithika2621" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        View GitHub profile
+      </a>
+      <a class="btn block" href="https://www.linkedin.com/in/t-krithika-444494253/" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
+        View LinkedIn profile
+      </a>
+      <button class="btn block" type="button" id="copy-btn">Copy email address</button>
+    </div>
+    <ul class="meta">
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="m12.596 11.596-3.535 3.536a1.5 1.5 0 0 1-2.122 0l-3.535-3.536a6.5 6.5 0 1 1 9.192-9.193 6.5 6.5 0 0 1 0 9.193Zm-1.06-8.132v-.001a5 5 0 1 0-7.072 7.072L8 14.07l3.536-3.534a5 5 0 0 0 0-7.072ZM8 9a2 2 0 1 1-.001-3.999A2 2 0 0 1 8 9Z"/></svg>
+        <span>Munich, Germany</span>
+      </li>
+      <li>
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M1.75 2h12.5c.966 0 1.75.784 1.75 1.75v8.5A1.75 1.75 0 0 1 14.25 14H1.75A1.75 1.75 0 0 1 0 12.25v-8.5C0 2.784.784 2 1.75 2ZM1.5 12.251c0 .138.112.25.25.25h12.5a.25.25 0 0 0 .25-.25V5.809L8.38 9.397a.75.75 0 0 1-.76 0L1.5 5.809v6.442Zm13-8.181v-.32a.25.25 0 0 0-.25-.25H1.75a.25.25 0 0 0-.25.25v.32L8 7.88Z"/></svg>
+        <span id="email">krithika.t19@gmail.com</span>
+      </li>
+    </ul>
+    <hr class="rule">
+    <h2>Interests</h2>
+    <ul class="pills">
+      <li class="pill">LLMs</li>
+      <li class="pill">OCR</li>
+      <li class="pill">Document analysis</li>
+      
+      <li class="pill">Multimodal AI</li>
+      <li class="pill">Deep learning</li>
+    </ul>
+    <h2>Languages</h2>
+    <ul class="langs">
+      <li><span>Tamil</span><span class="lvl">Native</span></li>
+      <li><span>English</span><span class="lvl">C2</span></li>
+      <li><span>German</span><span class="lvl">A1</span></li>
+    </ul>
+  </aside>
+
+  <main class="main">
+    <div class="box">
+      <div class="box-head">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+        <span>README.md</span>
+      </div>
+      <div class="readme">
+        <h2>Hi, I'm Krithika</h2>
+        <p>M.Sc. Data and Society student at the Technical University of Munich with a background in Computer Science and experience in Python, machine learning, deep learning, and multimodal AI.</p>
+        <p>Interested in exploring the applications of Large Language Models (LLMs), OCR, and AI-driven document analysis.</p>
+        <p>Seeking opportunities to contribute to ongoing research and pursue a master's thesis in AI and data-driven applications.</p>
+        <div style="margin-top:16px"><span class="pill green">Currently: M.Sc. Data and Society, TU Munich</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="education">
+      <h2 class="section-title">Education</h2>
+      <div class="box">
+        <div class="entry">
+          <div class="entry-top">
+            <h3>M.Sc. Data and Society</h3>
+            <span class="when">Apr 2026 – present</span>
+          </div>
+          <p class="where">Technical University of Munich, Germany</p>
+          <div class="tags"><span class="pill green">In progress</span></div>
+        </div>
+        <div class="entry">
+          <div class="entry-top">
+            <h3>B.Tech in Computer Science Engineering</h3>
+            <span class="when">Sep 2021 – May 2025</span>
+          </div>
+          <p class="where">SRM Institute of Science and Technology, Chennai, India</p>
+          <ul><li>CGPA 8.06 / 10</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <h2 class="section-title">Experience</h2>
+      <div class="box">
+        <div class="entry">
+          <div class="entry-top">
+            <h3>Software Developer Intern</h3>
+            <span class="when">Jul 2026 – Sep 2026</span>
+          </div>
+          <p class="where">Securden Technologies Pvt. Ltd.</p>
+          <ul>
+            <li>Connected third-party applications to an access management platform through REST APIs, using Python and Django.</li>
+            <li>Wrote connector logic for discovering and provisioning users and groups in Jenkins and ClickUp.</li>
+            <li>Worked with each application's own user and access management operations so the integrations stayed accurate and reliable.</li>
+            <li>Handled application-specific scenarios and error cases, and debugged and tested the code in VS Code.</li>
+          </ul>
+          <div class="tags"><ul class="pills" style="padding:0"><li class="pill">Python</li><li class="pill">Django</li><li class="pill">REST APIs</li><li class="pill">Jenkins</li><li class="pill">ClickUp</li></ul></div>
+        </div>
+        <div class="entry">
+          <div class="entry-top">
+            <h3>Network Management System Intern</h3>
+            <span class="when">Jun 2023 – Jul 2023</span>
+          </div>
+          <p class="where">Paraam Technologies, Chennai, Tamil Nadu</p>
+          <ul>
+            <li>Wrote Python scripts to automate network monitoring and optimization.</li>
+            <li>Studied Django and troubleshooting methods, and got hands-on experience with system reliability and real-time network management.</li>
+          </ul>
+          <div class="tags"><ul class="pills" style="padding:0"><li class="pill">Python</li><li class="pill">Django</li><li class="pill">Network monitoring</li></ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="projects">
+      <h2 class="section-title">Projects</h2>
+      <div class="repos">
+        <article class="repo">
+          <div class="repo-top">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+            <h3>Brain Tumor Progression Forecasting via Multi-Modal Deep Learning</h3>
+            <span class="badge">Book chapter</span>
+          </div>
+          <p>A ResNet+LSTM model that predicts how a brain tumor progresses from PET, CT and MRI scans. It reached <span class="metric">98.31%</span> accuracy on a public dataset and <span class="metric">99.40%</span> on a clinical dataset.</p>
+          <div class="stats">
+            <span><i class="dot" style="background:#3572A5"></i>Python</span>
+            <span><i class="dot" style="background:#ff6f00"></i>TensorFlow</span>
+            <span><i class="dot" style="background:#8a63d2"></i>Pydicom</span>
+            <span>Jan 2025 – May 2025</span>
+          </div>
+        </article>
+        <article class="repo">
+          <div class="repo-top">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2.5A2.5 2.5 0 0 1 4.5 0h8.75a.75.75 0 0 1 .75.75v12.5a.75.75 0 0 1-.75.75h-2.5a.75.75 0 0 1 0-1.5h1.75v-2h-8a1 1 0 0 0-.714 1.7.75.75 0 1 1-1.072 1.05A2.495 2.495 0 0 1 2 11.5Zm10.5-1h-8a1 1 0 0 0-1 1v6.708A2.486 2.486 0 0 1 4.5 9h8ZM5 12.25a.25.25 0 0 1 .25-.25h3.5a.25.25 0 0 1 .25.25v3.25a.25.25 0 0 1-.4.2l-1.45-1.087a.249.249 0 0 0-.3 0L5.4 15.7a.25.25 0 0 1-.4-.2Z"/></svg>
+            <h3>Brain Tumor Detection using Deep Learning: ResNet+LSTM</h3>
+            <span class="badge">IEEE ICICNIS 2024</span>
+          </div>
+          <p>A hybrid ResNet+LSTM model that classifies brain tumors from MRI scans with <span class="metric">97.97%</span> accuracy. Published at the IEEE ICICNIS conference in 2024.</p>
+          <div class="stats">
+            <span><i class="dot" style="background:#3572A5"></i>Python</span>
+            <span><i class="dot" style="background:#ff6f00"></i>TensorFlow</span>
+            <span>Jul 2024 – Nov 2024</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="publications">
+      <h2 class="section-title">Publications</h2>
+      <div class="box">
+        <div class="pub">
+          <h3>Brain Tumor Progression Forecasting via Multi-Modal Deep Learning</h3>
+          <p>T. Krithika, S. Balaji. Book chapter, IGI Global Scientific Publishing, 2026.</p>
+        </div>
+        <div class="pub">
+          <h3>Brain Tumor Detection using Deep Learning: ResNet+LSTM</h3>
+          <p>T. Krithika, S. Balaji. 5th International Conference on IoT-Based Control Networks and Intelligent Systems (ICICNIS), IEEE, 2024.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="skills">
+      <h2 class="section-title">Skills</h2>
+      <div class="box">
+        <div class="skill-row">
+          <h3>Languages</h3>
+          <ul class="pills"><li class="pill">Python</li><li class="pill">MySQL</li><li class="pill">Oracle SQL</li><li class="pill">C</li></ul>
+        </div>
+        <div class="skill-row">
+          <h3>Data science and ML</h3>
+          <ul class="pills"><li class="pill">TensorFlow</li><li class="pill">Keras</li><li class="pill">NumPy</li><li class="pill">Pandas</li><li class="pill">Scikit-learn</li><li class="pill">CNN</li><li class="pill">LSTM</li><li class="pill">ResNet</li><li class="pill">Artificial intelligence</li><li class="pill">Data mining</li><li class="pill">Data preprocessing</li><li class="pill">Model evaluation</li></ul>
+        </div>
+        <div class="skill-row">
+          <h3>Backend and integration</h3>
+          <ul class="pills"><li class="pill">Django</li><li class="pill">REST APIs</li><li class="pill">API integration</li></ul>
+        </div>
+        <div class="skill-row">
+          <h3>Tools and platforms</h3>
+          <ul class="pills"><li class="pill">Jupyter Notebook</li><li class="pill">Visual Studio Code</li><li class="pill">Debugging and testing</li><li class="pill">MS Excel</li></ul>
+        </div>
+        <div class="skill-row">
+          <h3>Operating systems</h3>
+          <ul class="pills"><li class="pill">Windows</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="more">
+      <h2 class="section-title">Certifications and leadership</h2>
+      <div class="box">
+        <div class="box-head">Certifications</div>
+        <ul class="plain-list">
+          <li><span>Machine Learning Foundations</span><span class="muted">AWS Academy</span></li>
+          <li><span>Data Science Methodology</span><span class="muted">IBM / Cognitive Class</span></li>
+          <li><span>Data Visualization with Python</span><span class="muted">IBM / Cognitive Class</span></li>
+          <li><span>Python 101 for Data Science</span><span class="muted">IBM / Cognitive Class</span></li>
+          <li><span>Networking Basics</span><span class="muted">Cisco Networking Academy</span></li>
+        </ul>
+      </div>
+      <div class="box">
+        <div class="entry">
+          <div class="entry-top">
+            <h3>Committee Head</h3>
+            <span class="when">Jun 2023 – Nov 2024</span>
+          </div>
+          <p class="where">Directorate of Student Affairs, SRMIST, India</p>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span>Krithika Thirumurugan · Munich, Germany</span>
+    <span>Last updated December 2026</span>
+  </div>
+</footer>
+
+<script>
+(function () {
+  var root = document.documentElement;
+  try {
+    var saved = localStorage.getItem("portfolio-theme");
+    if (saved === "light" || saved === "dark") root.setAttribute("data-theme", saved);
+  } catch (e) {}
+
+  document.getElementById("theme-btn").addEventListener("click", function () {
+    var current = root.getAttribute("data-theme");
+    if (!current) current = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    var next = current === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("portfolio-theme", next); } catch (e) {}
+  });
+
+  var copyBtn = document.getElementById("copy-btn");
+  var emailEl = document.getElementById("email");
+  copyBtn.addEventListener("click", function () {
+    var text = emailEl.textContent.trim();
+    function done() {
+      copyBtn.textContent = "Copied";
+      setTimeout(function () { copyBtn.textContent = "Copy email address"; }, 1800);
+    }
+    function fallback() {
+      var range = document.createRange();
+      range.selectNodeContents(emailEl);
+      var sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(range);
+      copyBtn.textContent = "Selected, press copy";
+      setTimeout(function () { copyBtn.textContent = "Copy email address"; }, 2500);
+    }
+    try {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } catch (e) { fallback(); }
+  });
+
+  var tabs = document.querySelectorAll(".tabs a");
+  tabs.forEach(function (a) {
+    a.addEventListener("click", function () {
+      tabs.forEach(function (t) { t.removeAttribute("aria-current"); });
+      a.setAttribute("aria-current", "page");
+    });
+  });
+})();
+</script>
+
+</html>
